@@ -36,10 +36,12 @@ BMInset is a class that represents an inset that can be applied to a rectangle o
 To create an insets object, invoke one of the available factory methods:
 
 ```js
-let inset = BMInsetMakeWithLeft(10, {top: 15, right: 20, bottom: 25}); // Creates an inset by specifying the values of each edge
-let inset = BMInsetMakeWithEqualInsets(10); // Creates an inset with all four edges having the same values
+// Creates an inset by specifying the values of each edge.
+let inset = BMInsetMakeWithLeft(10, {top: 15, right: 20, bottom: 25}); 
+// Creates an inset with all four edges having the same values.
+let inset = BMInsetMakeWithEqualInsets(10); 
 
-// A short-hand constructor is also available, but not recommended because it is not as readable
+// A short-hand constructor is also available, but not recommended because it is not as readable.
 let inset = BMInsetMake(10, 15, 20, 25);
 ```
 
@@ -49,16 +51,19 @@ Like many CoreUI primitive types, insets can be duplicated by invoking the `copy
 
 ## BMPoint
 
-BMPoint represents a two-dimensional point. Its main purpose in CoreUI is typically to indicate positions on the screen. It is primarily made up of two numeric properties: `x` and `y` which are coordinates in an arbitrary measurement system. In CoreUI, they almost always represent pixel coordinates.
+BMPoint represents a two-dimensional point. Its main purpose in CoreUI is typically to indicate positions on the screen. It is primarily made up of two numeric properties: `x` and `y` which are cartesian coordinates with arbitrary units. In CoreUI, they almost always represent pixel coordinates.
 
 Points can be copied using the `copy()` method and also support being interpolated as part of an animation. If one of your custom classes has a point property, it is directly animatable using decorators and animation controllers with no additional implementation required.
 
 ### Creating a point
 ```js
-let point = BMPointMakeWithX(10, {y: 15}); // Creates a point with the given cartesian coordinates
-let point = BMPointMake(10, 15); // Short-hand notation for the above function
+// Creates a point with the given cartesian coordinates
+let point = BMPointMakeWithX(10, {y: 15}); 
+// Short-hand notation for the above function
+let point = BMPointMake(10, 15); 
 
-let point = BMPointMakeWithRadius(50, {angle: Math.PI}); // Creates a point with the given polar coordinates
+// Creates a point with the given polar coordinates
+let point = BMPointMakeWithRadius(50, {angle: Math.PI}); 
 ```
 
 ### Accessing cartesian coordinates
@@ -71,8 +76,8 @@ point.y; // Returns or sets the y coordinate
 
 ### Accessing polar coordinates
 Points can also be manipulated using the two polar coordinates:
-    - `r` represents the polar radius, the point's distance from the origin point e.g. `BMPointMake(0, 0)`
-    - `t` represents the polar angle, the angle made by the line between the origin point and this point with the X axis
+ - `r` represents the polar radius, the point's distance from the origin point e.g. `BMPointMake(0, 0)`
+ - `t` represents the polar angle, the angle made by the line between the origin point and this point with the X axis
 These two coordinates can also be set, which will update the point's cartesian coordinates appropriately.
 
 ```js
@@ -97,9 +102,11 @@ point1.isEqualToPoint(point2); // Returns YES if the points are equal, otherwise
 Points contain several convenience methods performing some usual mathematical calculations involving 2D points. These are also available as global functions taking two points. While the `BMPoint` type itself works with cartesian coordinates, these methods make it easier to work with points in polar coordinates.
 
 ```ts
-point1.distanceToPoint(point2) === BMDistanceBetweenPoints(point1, point2) // Returns the distance between two given points on a 2D plane
+// Returns the distance between two given points on a 2D plane
+point1.distanceToPoint(point2) === BMDistanceBetweenPoints(point1, point2) 
 
-point1.slopeAngleToPoint(point2) === BMSlopeAngleBetweenPoints(point1, point2) // Returns the slope angle in radians of the line between two given points
+// Returns the angle in radians of the line between two given points
+point1.slopeAngleToPoint(point2) === BMSlopeAngleBetweenPoints(point1, point2) 
 ```
 
 ## BMSize
@@ -135,11 +142,16 @@ Rects can be copied using the `copy()` method and also support being interpolate
 
 ### Creating a rect
 ```js
-let rect = BMRectMakeWithOrigin(point, {size: size}); // Creates a rect with the given origin point and size
-let rect = BMRectMakeWithX(50, {y: 50, width: 200, height: 160}); // Creates a rect by directly specifying the components of the origin and the size
-let rect = BMRectMake(50, 50, 200, 160); // Shorthand notation; the values are the same as the factory function above
+// Creates a rect with the given origin point and size.
+let rect = BMRectMakeWithOrigin(point, {size: size}); 
+// Creates a rect by directly specifying the components of the origin and the size.
+let rect = BMRectMakeWithX(50, {y: 50, width: 200, height: 160}); 
+// Shorthand notation; the values are the same as the factory function above.
+let rect = BMRectMake(50, 50, 200, 160); 
 
-let rect = BMRectMakeWithNodeFrame(document.body); // Creates a rect with the given element's bounding client rect; this represents the element's position and size relative to the viewport
+// Creates a rect with the given element's bounding client rect.
+// This represents the element's position and size relative to the document.
+let rect = BMRectMakeWithNodeFrame(document.body); 
 ```
 
 ### Accessing properties
@@ -164,25 +176,36 @@ rect.center; // Returns or sets the rect's center point.
 ### Testing for intersection and equality
 As they are used heavily throughout CoreUI, rects support certain operations and tests.
 ```js
-rect1.isEqualToRect(rect2); // Returns YES if rect1's origin and size are identical to those of rect2
+// Returns YES if rect1's origin and size are identical to those of rect2
+rect1.isEqualToRect(rect2); 
 
-rect1.intersectsRect(rect2); // Returns YES if the two rects intersect in any point. This method returns YES if the two rects have any edge in common.
-rect1.intersectsContentOfRect(rect2); // Returns YES if the two rects intersect in any point. This method returns NO if the two rects only have an edge or corner in common.
-rect1.rectByIntersectingWithRect(rect2); // Returns the rect that is obtained by intersecting rect1 with rect2. If the two rects do not intersect, undefined will be returned.
+// Returns YES if the two rects intersect in any point. This method returns YES if the two rects have any edge in common.
+rect1.intersectsRect(rect2); 
+// Returns YES if the two rects intersect in any point. This method returns NO if the two rects only have an edge or corner in common.
+rect1.intersectsContentOfRect(rect2); 
+// Returns the rect that is obtained by intersecting rect1 with rect2. If the two rects do not intersect, undefined will be returned.
+rect1.rectByIntersectingWithRect(rect2); 
 
-rect1.containsRect(rect2); // Returns YES if rect2 is fully contained by rect1.
+// Returns YES if rect2 is fully contained by rect1.
+rect1.containsRect(rect2); 
 
-rect.containsPoint(point); // Returns YES if the given point is contained within the calling rect.
-rect.intersectsPoint(point); // Returns YES if the given point is contained within the calling rect or it is on one of its edges.
+// Returns YES if the given point is contained within the calling rect.
+rect.containsPoint(point); 
+// Returns YES if the given point is contained within the calling rect or it is on one of its edges.
+rect.intersectsPoint(point); 
 ```
 
 ### Manipulating the rect
 In addition to modifying the origin and size properties directly, rects also offer several helper methods to modify them.
 ```js
-rect.offsetWithX(10, {y: 10}); // Moves the rect's origin point by the given coordinates
+// Moves the rect's origin point by the given coordinates
+rect.offsetWithX(10, {y: 10}); 
 
-rect.insetWithWidth(100, {height: 100}); // Shrinks or expands the rect around its center point by the given width and height dimensions. Positive values shrink the rect while negative values expand it.
-rect.insetWithInset(inset); // Applies the insets of the given BMInset object to the rect
+// Shrinks or expands the rect around its center point by the given width and height dimensions
+// Positive values shrink the rect while negative values expand it.
+rect.insetWithWidth(100, {height: 100}); 
+// Applies the insets of the given BMInset object to the rect
+rect.insetWithInset(inset); 
 ```
 
 ### Creating transform rects
@@ -235,8 +258,10 @@ Index paths can also be copied using the `copy()` method.
 
 ### Creating an index path
 ```js
-let indexPath = BMIndexPathMakeWithIndexes([0, 5, 13], {forObject: myObject}); // Creates an index path with as many indexes as needed
-let indexPath = BMIndexPathMakeWithRow(3, {section: 5, forObject: myObject}); // Creates an index path with two indexes - typically used when interacting with Collection View
+// Creates an index path with as many indexes as needed
+let indexPath = BMIndexPathMakeWithIndexes([0, 5, 13], {forObject: myObject}); 
+// Creates an index path with two indexes - typically used when interacting with Collection View
+let indexPath = BMIndexPathMakeWithRow(3, {section: 5, forObject: myObject}); 
 ```
 
 ### Properties
@@ -254,9 +279,11 @@ A key feature of index paths is testing for equality. This is used by Collection
  - **Loose equality** requires two index paths to point to identical objects, but they may be in different positions.
  
  ```js
- firstIndexPath.isEqualToIndexPath(indexPath2, {usingComparator: (object1, object2) => object1.identifier === object2.identifier}); // Strict equality check with an inline comparator
+ // Strict equality check with an inline comparator
+ firstIndexPath.isEqualToIndexPath(indexPath2, {usingComparator: (object1, object2) => object1.identifier === object2.identifier}); 
 
- firstIndexPath.isLooselyEqualToIndexPath(indexPath2, {usingComparator: collectionView.identityComparator}); // Loose equality check with a comparator reference
+// Loose equality check with a comparator reference
+ firstIndexPath.isLooselyEqualToIndexPath(indexPath2, {usingComparator: collectionView.identityComparator}); 
  ```
 
-A special globally available `BMIndexPathNone` may be used in certain cases where a valid index path may not obtained but undefined is not an acceptable value. Typically this is only returned by a handful of CoreUI methods and cannot be used as a valid parameter elsewhere. `BMIndexPathNone` returns `false` when tested for equality against any index path, including itself.
+A special export `BMIndexPathNone` may be used in certain cases where a valid index path may not obtained but undefined is not an acceptable value. Typically this is only returned by a handful of CoreUI methods and cannot be used as a valid parameter elsewhere. `BMIndexPathNone` returns `false` when tested for equality against any index path, including itself.
