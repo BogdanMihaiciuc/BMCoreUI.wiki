@@ -1,8 +1,35 @@
-## Core types
+# Core types
 
 CoreUI includes a number of core types and global functions that can be used in a wide variety of situations. They are also used extensively throughout the more complex CoreUI types.
 
-### **`BMInset`**
+<!-- TOC depthfrom:2 orderedlist:false -->
+
+- [BMInset](#bminset)
+- [BMPoint](#bmpoint)
+    - [Creating a point](#creating-a-point)
+    - [Accessing cartesian coordinates](#accessing-cartesian-coordinates)
+    - [Accessing polar coordinates](#accessing-polar-coordinates)
+    - [Retrieving alternate representations](#retrieving-alternate-representations)
+    - [Testing for equality](#testing-for-equality)
+    - [Point maths](#point-maths)
+- [BMSize](#bmsize)
+    - [Creating a size](#creating-a-size)
+    - [Accessing components](#accessing-components)
+    - [Testing for equality](#testing-for-equality)
+- [BMRect](#bmrect)
+    - [Creating a rect](#creating-a-rect)
+    - [Accessing properties](#accessing-properties)
+    - [Testing for intersection and equality](#testing-for-intersection-and-equality)
+    - [Manipulating the rect](#manipulating-the-rect)
+    - [Creating transform rects](#creating-transform-rects)
+- [BMIndexPath](#bmindexpath)
+    - [Creating an index path](#creating-an-index-path)
+    - [Properties](#properties)
+    - [Testing for equality](#testing-for-equality)
+
+<!-- /TOC -->
+
+## BMInset
 
 BMInset is a class that represents an inset that can be applied to a rectangle or area of the screen. In CoreUI inset objects are for example used to specify insets for Collection View layouts or CSS paddings for views.
 
@@ -20,25 +47,40 @@ The various insets are then available through the `left`, `top`, `right` and `bo
 
 Like many CoreUI primitive types, insets can be duplicated by invoking the `copy()` method.
 
-### **`BMPoint`**
+## BMPoint
 
 BMPoint represents a two-dimensional point. Its main purpose in CoreUI is typically to indicate positions on the screen. It is primarily made up of two numeric properties: `x` and `y` which are coordinates in an arbitrary measurement system. In CoreUI, they almost always represent pixel coordinates.
 
 Points can be copied using the `copy()` method and also support being interpolated as part of an animation. If one of your custom classes has a point property, it is directly animatable using decorators and animation controllers with no additional implementation required.
 
-##### Creating a point
+### Creating a point
 ```js
-let point = BMPointMakeWithX(10, {y: 15}); // Creates a point with the given coordinates
-let point = BMPointMake(10, 15); // Short-hand notation
+let point = BMPointMakeWithX(10, {y: 15}); // Creates a point with the given cartesian coordinates
+let point = BMPointMake(10, 15); // Short-hand notation for the above function
+
+let point = BMPointMakeWithRadius(50, {angle: Math.PI}); // Creates a point with the given polar coordinates
 ```
 
-##### Accessing coordinates
+### Accessing cartesian coordinates
+Internally, points are represented by the two `x` and `y` cartesian coordinates. These two properties can be read and set directly.
+
 ```js
-point.x; // Returns the x coordinate
-point.y; // Returns the y coordinate
+point.x; // Returns or sets the x coordinate
+point.y; // Returns or sets the y coordinate
 ```
 
-##### Retrieving alternate representations
+### Accessing polar coordinates
+Points can also be manipulated using the two polar coordinates:
+    - `r` represents the polar radius, the point's distance from the origin point e.g. `BMPointMake(0, 0)`
+    - `t` represents the polar angle, the angle made by the line between the origin point and this point with the X axis
+These two coordinates can also be set, which will update the point's cartesian coordinates appropriately.
+
+```js
+point.r; // Returns or sets the polar radius coordinate
+point.t; // Returns or sets the polar angle coordinate
+```
+
+### Retrieving alternate representations
 These getters return alternative representations of the given point.
 ```js
 point.stringValue; // Returns a string containing the point's coordinates
@@ -46,12 +88,12 @@ point.integerPointValue; // Returns a copy of this point with the coordinate's v
 point.integerStringValue; // Returns a string containing the point's coordinates truncated to the integer part
 ```
 
-##### Testing for equality
+### Testing for equality
 ```js
 point1.isEqualToPoint(point2); // Returns YES if the points are equal, otherwise returns NO.
 ```
 
-##### Point maths
+### Point maths
 Points contain several convenience methods performing some usual mathematical calculations involving 2D points. These are also available as global functions taking two points. While the `BMPoint` type itself works with cartesian coordinates, these methods make it easier to work with points in polar coordinates.
 
 ```ts
@@ -60,30 +102,30 @@ point1.distanceToPoint(point2) === BMDistanceBetweenPoints(point1, point2) // Re
 point1.slopeAngleToPoint(point2) === BMSlopeAngleBetweenPoints(point1, point2) // Returns the slope angle in radians of the line between two given points
 ```
 
-### **`BMSize`**
+## BMSize
 
 Sizes specify a two-dimensional size. In CoreUI, its main purpose, as its name suggests, is to specify sizes for various elements.
 
 Sizes can be copied using the `copy()` method and also support being interpolated as part of an animation. If one of your custom classes has a size property, it is directly animatable using decorators and animation controllers with no additional implementation required.
 
-##### Creating a size
+### Creating a size
 ```js
 let size = BMSizeMake(100, 200); // Creates a size with the given dimensions
 ```
 
-##### Accessing components
+### Accessing components
 ```js
 size.width; // Returns the width
 size.height; // Returns the height
 ```
 
-##### Testing for equality
+### Testing for equality
 ```js
 size1.isEqualToSize(size2); // Returns YES if the sizes are equal, otherwise returns NO.
 ```
 
 
-### **`BMRect`**
+## BMRect
 
 A rect represents a rectangle on a 2D plane. Rects are used often in CoreUI to define the layout properties of various elements such as views and collection view cells. A rect is made up of an origin point and a size. The origin point represents the top-left corner of the rectangle while its size represents how much it expands towards the right and bottom. Rects also have several convenience computed properties for accessing their other coordinates such as the right edge or the center point.
 
@@ -91,7 +133,7 @@ Rects can be copied using the `copy()` method and also support being interpolate
 
 
 
-##### Creating a rect
+### Creating a rect
 ```js
 let rect = BMRectMakeWithOrigin(point, {size: size}); // Creates a rect with the given origin point and size
 let rect = BMRectMakeWithX(50, {y: 50, width: 200, height: 160}); // Creates a rect by directly specifying the components of the origin and the size
@@ -100,7 +142,7 @@ let rect = BMRectMake(50, 50, 200, 160); // Shorthand notation; the values are t
 let rect = BMRectMakeWithNodeFrame(document.body); // Creates a rect with the given element's bounding client rect; this represents the element's position and size relative to the viewport
 ```
 
-##### Accessing properties
+### Accessing properties
 Normally rects are defined as an origin point and a size, but the rect class provides several properties to access derived coordinates. Some of them are read/write and modifying them will cause the origin and size properties to be modified accordingly.
 
 ```js
@@ -119,7 +161,7 @@ rect.center; // Returns or sets the rect's center point.
 ```
 
 
-##### Testing for intersection and equality
+### Testing for intersection and equality
 As they are used heavily throughout CoreUI, rects support certain operations and tests.
 ```js
 rect1.isEqualToRect(rect2); // Returns YES if rect1's origin and size are identical to those of rect2
@@ -134,7 +176,7 @@ rect.containsPoint(point); // Returns YES if the given point is contained within
 rect.intersectsPoint(point); // Returns YES if the given point is contained within the calling rect or it is on one of its edges.
 ```
 
-##### Manipulating the rect
+### Manipulating the rect
 In addition to modifying the origin and size properties directly, rects also offer several helper methods to modify them.
 ```js
 rect.offsetWithX(10, {y: 10}); // Moves the rect's origin point by the given coordinates
@@ -143,7 +185,7 @@ rect.insetWithWidth(100, {height: 100}); // Shrinks or expands the rect around i
 rect.insetWithInset(inset); // Applies the insets of the given BMInset object to the rect
 ```
 
-##### Creating transform rects
+### Creating transform rects
 Transform rects are rects containing a translation and scale that can be applied to elements that should transition between themselves.
 A transform rect's origin represents the translation while its size represents the scale.
 
@@ -183,7 +225,7 @@ Velocity.animate(targetNode, {
 ```
 
 
-## **`BMIndexPath`**
+## BMIndexPath
 
 An index path represents a sequence of indexes that must be followed to reach an object in a series of nested arrays. It can contain as many indexes as needed to reach the given object, but typically in CoreUI only two are used. The first index represents the section to which the object belongs and the second matches the object's position within its section. Index paths are used extensively by Collection View and are an abstractization which allows Collection View to interact with data without defining any particular data storage mechanism. It is up to the underlying implementation to store objects as needed - Collection View always requests index paths corresponding to objects and never access to the data structures themselves.
 

@@ -4,6 +4,12 @@ CoreUI is a library that contains various reusable types and functions that may 
 
 This wiki will cover the basics of using CoreUI classes.
 
+## Index
+
+ - [Core Types](CoreTypes.md)
+ - [Animations](Animations.md)
+ - [View](View.md)
+
 ## Generic information
 
 CoreUI adheres to certain style guidelines which are applied throughout the project. The more important ones are outlined below.

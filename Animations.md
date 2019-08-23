@@ -1,6 +1,18 @@
-# **`Animations`**
+# Animations
 
 Animations are a major part of CoreUI and most of its classes have been created with animations in mind. Internally, CoreUI uses [Velocity.js](velocityjs.org) for animations but has an abstraction layer built atop of it. Its purpose is to allow class properties to be marked as animatable and enables an easier to use animation syntax. While they will be detailed in this document, when working only with the built-in classes, it is typically not needed to know how the animation engine works and many methods create and manage their own animations, but the engine has been made in such a way that other classes can easily integrate with it.
+
+<!-- TOC depthfrom:2 orderedlist:false -->
+
+- [Animation basics](#animation-basics)
+- [Supporting CoreUI animations](#supporting-coreui-animations)
+    - [Animatable types](#animatable-types)
+    - [Animation decorators](#animation-decorators)
+    - [BMAnimationController](#bmanimationcontroller)
+        - [Obtaining an animation controller](#obtaining-an-animation-controller)
+        - [Registering an animation with the controller](#registering-an-animation-with-the-controller)
+
+<!-- /TOC -->
 
 ## Animation basics
 Running an animation on an animatable property is as simple as modifying its value while an animation context is active.
@@ -73,7 +85,7 @@ class MyClass {
 }
 ```
 
-### `BMAnimationController`
+### BMAnimationController
 The new controller class makes it easy to integrate with the CoreUI animation engine and is the recommended way to integrate with the animation engine in environments where decorators are not supported or if animating the property is more complex than can be achieved using only a single animatable type. Animation subscribers provide methods to automatically interpolate values or even update their target's properties. They work with standard CSS/Velocity.js properties, numeric properties, `BMAnimating` properties or even arbitrary properties.
 
 The animation decorators make use of animation controllers behind the scenes.
