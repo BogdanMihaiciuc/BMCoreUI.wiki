@@ -25,9 +25,11 @@ Views are created via one of the two factory methods `view()` or `viewForNode(_)
 The view associated to a node can be retrieved by invoking the static `viewForNode(_)` method, passing in the node as a parameter.
 
 ```js
-const myView = BMView.view(); // Creates a new view and a DOM node for it.
+// Creates a new view and a DOM node for it.
+const myView = BMView.view(); 
 
-const myView = BMView.viewForNode(document.body); // Creates a view for the given node, if one didn't exist; otherwise it returns the view associated to that node
+// Creates a view for the given node, if one didn't exist; otherwise it returns the view associated to that node
+const myView = BMView.viewForNode(document.body); 
 ```
 
 ## Managing the view hierarchy
