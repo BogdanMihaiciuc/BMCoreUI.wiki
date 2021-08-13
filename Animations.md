@@ -36,7 +36,9 @@ Alternatively, you may use the block syntax to animate properties in a single ca
 // This example modifies a view's frame with an animation
 let view = BMView.viewForNode(document.getElementById('myView'));
 
-BMAnimateWithBlock(() => view.frame = BMRectMakeWithX(50, {y: 50, width: 300, height: 300}), {duration: 300, easing: 'easeInOutQuad'});
+BMAnimateWithBlock(() => {
+    view.frame = BMRectMakeWithX(50, {y: 50, width: 300, height: 300})
+}, {duration: 300, easing: 'easeInOutQuad'});
 ```
 
 Finally, the functions `BMAnimationApply()`, `BMAnimationApplyBlocking()` and `BMAnimateWithBlock()` all return a promise that resolve when the entire animation finishes running. This makes it easy to perform work that depends on the animation finishing or chaining animation while avoiding the typical callback hell of older javascript versions.
@@ -71,6 +73,7 @@ Class properties that are of an animatable type can be made animatable in TypeSc
 class MyClass {
     // To use animation decorators, a class must have a `node` property that will be used when registering the property.
     node: DOMNode;
+
     // The annotation marks the backgroundColor property as animatable with CoreUI.
     // Setting this property while an animation context is active will cause this
     // change to be animated without any other code required
@@ -80,7 +83,7 @@ class MyClass {
     }
 
     setBackgroundColorAnimated(color: BMColor): void {
-        BMAnimateWithBlock(_ => this.backgroundColor = color, {duration: 300});
+        BMAnimateWithBlock(() => this.backgroundColor = color, {duration: 300});
     }
 }
 ```
