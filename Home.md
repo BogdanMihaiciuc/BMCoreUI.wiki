@@ -6,9 +6,9 @@ This wiki will cover the basics of using CoreUI classes.
 
 ## Index
 
- - [Core Types](CoreTypes.md)
- - [Animations](Animations.md)
- - [View](View.md)
+ - [Core Types](CoreTypes)
+ - [Animations](Animations)
+ - [View](View)
 
 ## Generic information
 
