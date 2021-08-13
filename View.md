@@ -28,7 +28,8 @@ The view associated to a node can be retrieved by invoking the static `viewForNo
 // Creates a new view and a DOM node for it.
 const myView = BMView.view(); 
 
-// Creates a view for the given node, if one didn't exist; otherwise it returns the view associated to that node
+// Creates a view for the given node, if one didn't exist
+// Otherwise it returns the view associated to that node
 const myView = BMView.viewForNode(document.body); 
 ```
 
