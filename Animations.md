@@ -97,10 +97,13 @@ Animation controllers are attached to an existing animation context and always r
 Animation controllers are not created using a constructor or factory function, instead they are created by the current animation context. The current animation context, if any can be retrieved by invoking the global `BMAnimationContextGetCurrent()` function. From that, the `controllerForObject(_, {node})` method should be invoked to retrieve or create the animation controller associated with a given object. Typically that object is the calling object.
 
 ```js
-let context = BMAnimationContextGetCurrent(); // Retrieve the current animation context. Note that this will be undefined if there is no current animation context.
+// Retrieve the current animation context. 
+// Note that this will be undefined if there is no current animation context.
+let context = BMAnimationContextGetCurrent(); 
 
 if (context) {
-    // Obtain an animation controller. If this object has previously requested an animation controller from this animation context, the previous instance will be returned
+    // Obtain an animation controller. If this object has previously requested 
+    // an animation controller from this animation context, the previous instance will be returned
     let controller = context.controllerForObject(this, {node: document.body});
 }
 ```
@@ -116,13 +119,21 @@ controller.registerBuiltInProperty('scaleX', {withValue: 2});
 // Register an animation that will apply to several CSS properties
 controller.registerBuiltInPropertiesWithDictionary({scaleX: 2, scaleY: 2});
 
-// Register an animation that will run on the given animatable property. This property is expected to exist on the object that was used when requesting the animation controller. Note that the starting value is optional and will use the property's current value if not specified.
+// Register an animation that will run on the given animatable property. 
+// This property is expected to exist on the object that was used when requesting 
+// the animation controller. Note that the starting value is optional and 
+// will use the property's current value if not specified.
 controller.registerAnimatableProperty('backgroundColor', {starting: BMColorMakeWithString('yellow'), targetValue: BMColorMakeWithString('red')});
 
-// Register an animation that will run on the given number property. This property is expected to exist on the object that was used when requesting the animation controller. Note that the starting value is optional and will use the property's current value if not specified.
+// Register an animation that will run on the given number property. 
+// This property is expected to exist on the object that was used when requesting the animation controller. 
+// Note that the starting value is optional and will use the property's current value if not specified.
 controller.registerOwnProperty('fraction', {starting: 1, targetValue: 2});
 
-// Register an animation that will run with a custom interpolation. In this case, a callback function will be repeatedly invoked, receiving information about the animation progress. Two optional starting and target values may be specified together and will be interpolated by CoreUI and passed to the callback function. In this case, the property is not expected to exist on the controller's object.
+// Register an animation that will run with a custom interpolation. In this case, a callback function 
+// will be repeatedly invoked, receiving information about the animation progress. Two optional starting 
+// and target values may be specified together and will be interpolated by CoreUI and passed to the callback function. 
+// In this case, the property is not expected to exist on the controller's object.
 controller.registerCustomProperty('example', {withHandler: (fraction, value) => {
     document.body.style.boxShadow = `0px 0px ${value}px rgba(0, 0, 0, ${fraction})`;
 }, startingValue: 0, targetValue: 4});
@@ -137,9 +148,10 @@ class MyClass {
         return this._myProperty;
     }
     set myProperty(value: number) {
-        if (let animation = BMAnimationContextGetCurrent()) {
+        const animation = BMAnimationContextGetCurrent();
+        if (animation) {
             // If animation context is active obtain the animation controller for this object
-            let controller = animation.controllerForObject(this, {node: document.body});
+            const controller = animation.controllerForObject(this, {node: document.body});
             // Then use it to register an animation for the myProperty property
             controller.registerOwnProperty('myProperty', {targetValue: value});
         }
